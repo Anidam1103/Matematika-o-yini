@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika Sarguzashti: Aqlli Qahramonlar!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #43e97b 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Suzuvchi fon shakllari */
+  .bg-shape {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.22;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+  }
+  .shape-1 { width: 140px; height: 140px; background: #ffeb3b; top: 8%; left: 6%; animation-delay: 0s; }
+  .shape-2 { width: 180px; height: 180px; background: #ff5252; bottom: 10%; right: 8%; animation-delay: 2s; }
+  .shape-3 { width: 100px; height: 100px; background: #e040fb; top: 65%; left: 10%; animation-delay: 4s; }
+  .shape-4 { width: 120px; height: 120px; background: #ff9800; top: 15%; right: 14%; animation-delay: 1s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(12deg); }
+  }
+
+  .game-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 780px;
+    background: #ffffff;
+    border-radius: 32px;
+    box-shadow: 0 18px 45px rgba(0, 50, 100, 0.22);
+    border: 6px solid #ffd54f;
+    padding: 28px;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.88); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff8e1;
+    padding: 12px 20px;
+    border-radius: 20px;
+    border: 3px dashed #ffb300;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .badge {
+    background: #ff6f00;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 0 #e65100;
+  }
+
+  .stars-box {
+    background: #7c4dff;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 0 #512da8;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 16px;
+    background: #e0f2f1;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 2px solid #80cbc4;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff9800, #ffeb3b, #00e676);
+    transition: width 0.5s ease;
+    border-radius: 10px;
+  }
+
+  /* Ekranlar */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-emoji {
+    font-size: 4.5rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .title-main {
+    font-size: 2.2rem;
+    color: #1565c0;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 #bbdefb;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #455a64;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  .stage-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  @media (max-width: 600px) {
+    .stage-cards { grid-template-columns: 1fr; }
+    .title-main { font-size: 1.7rem; }
+  }
+
+  .stage-card {
+    background: #e3f2fd;
+    border: 3px solid #64b5f6;
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .stage-card.purple {
+    background: #f3e5f5;
+    border-color: #ba68c8;
+  }
+  .stage-card h3 {
+    color: #0d47a1;
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+  }
+  .stage-card.purple h3 {
+    color: #6a1b9a;
+  }
+  .stage-card p {
+    font-size: 0.95rem;
+    color: #37474f;
+  }
+
+  .btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px;
+  }
+
+  .btn:active {
+    transform: translateY(4px);
+    box-shadow: none !important;
+  }
+
+  .btn-start {
+    background: #00c853;
+    color: white;
+    box-shadow: 0 6px 0 #009624;
+    font-size: 1.35rem;
+    padding: 16px 38px;
+  }
+  .btn-start:hover { background: #00e676; }
+
+  .btn-secondary {
+    background: #29b6f6;
+    color: white;
+    box-shadow: 0 5px 0 #0288d1;
+    font-size: 1rem;
+    padding: 11px 20px;
+  }
+  .btn-secondary:hover { background: #4fc3f7; }
+
+  /* Savol kartasi */
+  .question-box {
+    background: linear-gradient(135deg, #fffde7, #fff9c4);
+    border: 4px solid #fbc02d;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 22px;
+  }
+
+  .question-label {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #f57f17;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .expression {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.3rem;
+    color: #1a237e;
+    margin: 10px 0;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 540px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  .option-btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.6rem;
+    padding: 18px;
+    border-radius: 20px;
+    border: 4px solid #90caf9;
+    background: #e3f2fd;
+    color: #0d47a1;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #64b5f6;
+    transition: all 0.15s;
+  }
+  .option-btn:hover {
+    transform: translateY(-3px);
+    background: #bbdefb;
+  }
+  .option-btn.wrong {
+    background: #ffebee;
+    border-color: #ef5350;
+    color: #c62828;
+    box-shadow: 0 4px 0 #e53935;
+    animation: shake 0.4s;
+  }
+  .option-btn.correct {
+    background: #e8f5e9;
+    border-color: #4caf50;
+    color: #1b5e20;
+    box-shadow: 0 4px 0 #2e7d32;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  /* 2-bosqich: Robotcha Robo detektiv */
+  .robot-card {
+    background: #f3e5f5;
+    border: 4px solid #ab47bc;
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .robot-speech {
+    background: white;
+    border-radius: 18px;
+    padding: 16px;
+    border: 3px solid #ce93d8;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #311b92;
+    margin: 12px 0;
+  }
+
+  .shape-visual {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #80deea;
+    border: 4px solid #00838f;
+    border-radius: 10px;
+    color: #004d40;
+    font-weight: 800;
+    margin: 10px auto;
+    padding: 12px 24px;
+    box-shadow: 0 5px 0 #006064;
+  }
+
+  .judge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 500px) {
+    .judge-grid { grid-template-columns: 1fr; }
+  }
+
+  .btn-true {
+    background: #00c853;
+    color: white;
+    box-shadow: 0 6px 0 #009624;
+    font-size: 1.3rem;
+    padding: 18px;
+  }
+  .btn-false {
+    background: #ff5252;
+    color: white;
+    box-shadow: 0 6px 0 #d50000;
+    font-size: 1.3rem;
+    padding: 18px;
+  }
+
+  .feedback-box {
+    display: none;
+    padding: 16px 20px;
+    border-radius: 18px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-top: 14px;
+    line-height: 1.45;
+  }
+  .feedback-box.hint {
+    display: block;
+    background: #fff3e0;
+    border: 3px solid #ff9800;
+    color: #e65100;
+  }
+  .feedback-box.success {
+    display: block;
+    background: #e8f5e9;
+    border: 3px solid #4caf50;
+    color: #1b5e20;
+  }
+
+  /* Modal (Wordwall / LearningApps ssenariy) */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 50;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-card {
+    background: white;
+    border-radius: 26px;
+    border: 5px solid #29b6f6;
+    max-width: 650px;
+    width: 100%;
+    padding: 24px;
+    text-align: left;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .scenario-text {
+    width: 100%;
+    height: 220px;
+    border: 2px solid #b0bec5;
+    border-radius: 14px;
+    padding: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    margin: 12px 0;
+    background: #f8fafc;
+  }
+
+  /* Konfetti */
+  .confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    top: -15px;
+    z-index: 99;
+    animation: fall 3s linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
+<div class="bg-shape shape-3"></div>
+<div class="bg-shape shape-4"></div>
+
+<div class="game-container">
+  <div class="header-bar">
+    <span class="badge" id="stageBadge">🚀 Boshlang‘ich sinf • Matematika</span>
+    <span class="stars-box">⭐ Yulduzchalar: <span id="starCount">0</span> / 6</span>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- 1. BOSH EKRAN -->
+  <div class="screen active" id="startScreen">
+    <div class="hero-emoji">🦁🧮✨</div>
+    <h1 class="title-main">Matematika Sarguzashti: Aqlli Qahramonlar!</h1>
+    <p class="subtitle">
+      3-qism, 86-mavzu, 5-topshiriq asosidagi interaktiv o‘yinga xush kelibsiz! 
+      Ikki qiziqarli bosqichdan o‘tib, barcha oltin yulduzchalarni to‘plang!
+    </p>
+
+    <div class="stage-cards">
+      <div class="stage-card">
+        <h3>🎯 1-bosqich: Tezkor Hisob-kitob</h3>
+        <p>Qavsli va ko‘p xonali ifodalarni to‘g‘ri hisoblang. Qiyin bo‘lsa, sehrli yordamchi ishora beradi!</p>
+      </div>
+      <div class="stage-card purple">
+        <h3>🤖 2-bosqich: Aqlli Detektiv</h3>
+        <p>Robotcha Robo to‘rtburchak va kvadrat yuzini hisobladi. Uning javoblari TO‘G‘RI yoki XATO ekanini tekshiring!</p>
+      </div>
+    </div>
+
+    <button class="btn btn-start" onclick="startGame()">▶️ O‘yinni Boshlash</button>
+    <br>
+    <button class="btn btn-secondary" onclick="openScenarioModal()">📋 Wordwall / LearningApps ssenariysi</button>
+  </div>
+
+  <!-- 2. 1-BOSQICH EKRANI -->
+  <div class="screen" id="stage1Screen">
+    <div class="question-box">
+      <div class="question-label" id="q1Number">1-SAVOL (3 TADAN 1-SI)</div>
+      <p style="color:#546e7a; font-weight:700;">Ifodaning qiymatini toping:</p>
+      <div class="expression" id="q1Expression">718 + (180 − 53) = ?</div>
+    </div>
+
+    <div class="options-grid" id="q1Options"></div>
+
+    <div class="feedback-box" id="q1Feedback"></div>
+
+    <button class="btn btn-start" id="q1NextBtn" style="display:none; margin-top:14px;" onclick="nextStage1()">
+      Keyingi savol ➡️
+    </button>
+  </div>
+
+  <!-- 3. 2-BOSQICH EKRANI (SI NAMUNALARINI TEKSHIRISH) -->
+  <div class="screen" id="stage2Screen">
+    <div class="robot-card">
+      <div style="font-size: 3rem;">🤖🔍</div>
+      <h2 style="color:#6a1b9a;" id="q2Title">SI Namuna A — Robotcha Roboning yechimi</h2>
+      <div id="shapeContainer"></div>
+      <div class="robot-speech" id="q2Text">
+        “Bo‘yi 6 cm, eni 4 cm bo‘lgan to‘g‘ri to‘rtburchakning yuzini toping: 6 + 4 = 10 cm².”
+      </div>
+      <p style="font-weight:800; color:#4a148c;">Sizning detektiv xulosangiz qanday?</p>
+    </div>
+
+    <div class="judge-grid" id="q2Buttons">
+      <button class="btn btn-true" onclick="checkStage2(true)">✅ TO‘G‘RI</button>
+      <button class="btn btn-false" onclick="checkStage2(false)">❌ XATO</button>
+    </div>
+
+    <div class="feedback-box" id="q2Feedback"></div>
+
+    <button class="btn btn-start" id="q2NextBtn" style="display:none; margin-top:14px;" onclick="nextStage2()">
+      Davom etish ➡️
+    </button>
+  </div>
+
+  <!-- 4. YAKUNIY EKRAN -->
+  <div class="screen" id="endScreen">
+    <div class="hero-emoji">🏆🎉👑</div>
+    <h1 class="title-main">Barakalla, Chempion!</h1>
+    <p class="subtitle" id="finalMessage">
+      Siz barcha misollarni yechdingiz va Robotcha Roboning xatolarini ham topdingiz!
+    </p>
+    <div style="background:#fff8e1; border:3px solid #ffd54f; border-radius:20px; padding:18px; margin-bottom:20px;">
+      <h2 style="color:#ef6c00;">To‘plangan yulduzchalar: <span id="finalStars">6</span> / 6 ⭐</h2>
+      <p style="color:#5d4037; margin-top:6px; font-weight:700;">
+        Siz haqiqiy Matematika Bilimdoni va Aqlli Detektivsiz!
+      </p>
+    </div>
+
+    <button class="btn btn-start" onclick="restartGame()">🔄 Qaytadan o‘ynash</button>
+    <button class="btn btn-secondary" onclick="openScenarioModal()">📋 Wordwall / LearningApps ssenariysi</button>
+  </div>
+</div>
+
+<!-- SSENARIY MODAL OYNASI -->
+<div class="modal-overlay" id="scenarioModal">
+  <div class="modal-card">
+    <h2 style="color:#0277bd;">📋 Wordwall va LearningApps uchun tayyor ssenariy</h2>
+    <p style="color:#455a64; font-size:0.95rem; margin-top:6px;">
+      Quyidagi matnni nusxalab, Wordwall (Quiz / Match up) yoki LearningApps platformalariga joylashtirishingiz mumkin:
+    </p>
+    <textarea class="scenario-text" id="scenarioTextarea" readonly>8-TOPSHIRIQ: MATEMATIKA (3-QISM, 86-MAVZU, 5-TOPSHIRIQ)
+
+1-BOSQICH: QUIZ (IFODALARNI HISOBLASH)
+1-savol: 718 + (180 − 53) = ?
+Variantlar: 845 (To‘g‘ri), 835, 855
+Masofaviy qayta aloqa (xato bo‘lsa): Avval qavs ichidagi amalni bajaring: 180 − 53 = 127, so‘ng 718 + 127 = 845.
+
+2-savol: 655 − 147 − 226 = ?
+Variantlar: 282 (To‘g‘ri), 292, 272
+Masofaviy qayta aloqa (xato bo‘lsa): Amallarni chapdan o‘ngga ketma-ket bajaring: avval 655 − 147 = 508, keyin 508 − 226 = 282.
+
+3-savol: 365 + (192 + 283) = ?
+Variantlar: 840 (To‘g‘ri), 830, 850
+Masofaviy qayta aloqa (xato bo‘lsa): Avval qavs ichidagi yig‘indini toping: 192 + 283 = 475, so‘ng 365 + 475 = 840.
+
+2-BOSQICH: SI TOPSHIRIQLARINI TEKSHIRISH (TO‘G‘RI / XATO)
+- SI namuna A: “Bo‘yi 6 cm, eni 4 cm bo‘lgan to‘g‘ri to‘rtburchakning yuzini toping: 6 + 4 = 10 cm².” -> XATO. Yuzni topishda qo‘shish emas, ko‘paytirish (6 × 4 = 24 cm²) ishlatiladi.
+- SI namuna B: “To‘g‘ri to‘rtburchakning bo‘yi 7 cm, eni 3 cm. Uning yuzini topish ifodasini tanlang: 7 × 3.” -> TO‘G‘RI. Yosh xususiyatiga mos, qoidaga aniq javob beradi.
+- SI namuna D: “Tomoni 5 cm bo‘lgan kvadratning yuzini toping.” (Javob kaliti: 20 cm²) -> XATO. Kvadrat yuzi 5 × 5 = 25 cm² bo‘ladi (20 — perimetrga teng son).</textarea>
+    <div style="text-align:right;">
+      <button class="btn btn-secondary" onclick="copyScenario()">📄 Matnni nusxalash</button>
+      <button class="btn" style="background:#eceff1; color:#37474f;" onclick="closeScenarioModal()">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Web Audio API orqali quvnoq tovush effektlari
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, type, duration) {
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function soundSuccess() {
+    playTone(523.25, 'triangle', 0.15);
+    setTimeout(() => playTone(659.25, 'triangle', 0.15), 110);
+    setTimeout(() => playTone(783.99, 'triangle', 0.25), 220);
+  }
+
+  function soundWrong() {
+    playTone(240, 'sawtooth', 0.2);
+    setTimeout(() => playTone(190, 'sawtooth', 0.25), 150);
+  }
+
+  const stage1Data = [
+    {
+      expr: "718 + (180 − 53) = ?",
+      options: [845, 835, 855],
+      correct: 845,
+      hint: "💡 Ishora: Avval qavs ichidagi amalni bajaring! 180 − 53 = 127. Endi 718 ga 127 ni qo‘shing!",
+      success: "🎉 Barakalla! 180 − 53 = 127, 718 + 127 = 845. Ajoyib hisob!"
+    },
+    {
+      expr: "655 − 147 − 226 = ?",
+      options: [282, 292, 272],
+      correct: 282,
+      hint: "💡 Ishora: Amallarni chapdan o‘ngga ketma-ket bajaring! Avval 655 − 147 = 508 ni toping, so‘ng 226 ni ayiring.",
+      success: "🌟 Zo‘r! 655 − 147 = 508, 508 − 226 = 282. To‘ppa-to‘g‘ri!"
+    },
+    {
+      expr: "365 + (192 + 283) = ?",
+      options: [840, 830, 850],
+      correct: 840,
+      hint: "💡 Ishora: Avval qavs ichidagi amalni bajaring! 192 + 283 = 475. Endi 365 + 475 ni hisoblang!",
+      success: "🚀 Mukammal! 192 + 283 = 475, 365 + 475 = 840. 1-bosqich yakunlandi!"
+    }
+  ];
+
+  const stage2Data = [
+    {
+      title: "SI Namuna A — To‘g‘ri to‘rtburchak yuzi",
+      shapeHTML: `<div class="shape-visual" style="width:180px; height:95px;">Bo‘yi: 6 cm<br>Eni: 4 cm</div>`,
+      text: "“Bo‘yi 6 cm, eni 4 cm bo‘lgan to‘g‘ri to‘rtburchakning yuzini toping: 6 + 4 = 10 cm².”",
+      isCorrect: false,
+      explanation: "🔍 To‘g‘ri topdingiz, bu XATO! Yuzni topishda qo‘shish emas, ko‘paytirish ishlatiladi: 6 × 4 = 24 cm²."
+    },
+    {
+      title: "SI Namuna B — Yuzni topish ifodasi",
+      shapeHTML: `<div class="shape-visual" style="width:200px; height:85px; background:#c5e1a5; border-color:#558b2f;">Bo‘yi: 7 cm<br>Eni: 3 cm</div>`,
+      text: "“To‘g‘ri to‘rtburchakning bo‘yi 7 cm, eni 3 cm. Uning yuzini topish ifodasini tanlang: 7 × 3.”",
+      isCorrect: true,
+      explanation: "👏 Balli! Bu TO‘G‘RI! To‘g‘ri to‘rtburchak yuzi bo‘yi va eni ko‘paytmasiga (7 × 3) teng."
+    },
+    {
+      title: "SI Namuna D — Kvadratning yuzi",
+      shapeHTML: `<div class="shape-visual" style="width:120px; height:120px; background:#ffcc80; border-color:#ef6c00;">Tomoni:<br>5 cm</div>`,
+      text: "“Tomoni 5 cm bo‘lgan kvadratning yuzini toping.” (Robot javob kaliti: 20 cm²)",
+      isCorrect: false,
+      explanation: "🕵️‍♂️ Zo‘r detektiv! Bu XATO! Kvadratning yuzi 5 × 5 = 25 cm² bo‘ladi. 20 cm esa uning perimetri (5 × 4)!"
+    }
+  ];
+
+  let stars = 0;
+  let s1Index = 0;
+  let s2Index = 0;
+  let s1FirstTry = true;
+  let s1Solved = false;
+  let s2Solved = false;
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function updateProgress(step) {
+    const percent = Math.round((step / 6) * 100);
+    document.getElementById('progressBar').style.width = percent + '%';
+  }
+
+  function addStar() {
+    stars++;
+    document.getElementById('starCount').textContent = stars;
+  }
+
+  function startGame() {
+    stars = 0;
+    s1Index = 0;
+    s2Index = 0;
+    document.getElementById('starCount').textContent = '0';
+    updateProgress(0);
+    loadStage1Question();
+    showScreen('stage1Screen');
+  }
+
+  function loadStage1Question() {
+    s1FirstTry = true;
+    s1Solved = false;
+    const q = stage1Data[s1Index];
+    document.getElementById('stageBadge').textContent = "🎯 1-bosqich: Ifodalarni hisoblash";
+    document.getElementById('q1Number').textContent = `${s1Index + 1}-SAVOL (3 TADAN ${s1Index + 1}-SI)`;
+    document.getElementById('q1Expression').textContent = q.expr;
+
+    const fb = document.getElementById('q1Feedback');
+    fb.className = 'feedback-box';
+    fb.textContent = '';
+    document.getElementById('q1NextBtn').style.display = 'none';
+
+    const optContainer = document.getElementById('q1Options');
+    optContainer.innerHTML = '';
+    q.options.forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = val;
+      btn.onclick = () => checkStage1(btn, val);
+      optContainer.appendChild(btn);
+    });
+  }
+
+  function checkStage1(btn, val) {
+    if (s1Solved) return;
+    const q = stage1Data[s1Index];
+    const fb = document.getElementById('q1Feedback');
+
+    if (val === q.correct) {
+      s1Solved = true;
+      btn.classList.add('correct');
+      soundSuccess();
+      if (s1FirstTry) addStar();
+      updateProgress(s1Index + 1);
+      fb.className = 'feedback-box success';
+      fb.textContent = q.success;
+      document.getElementById('q1NextBtn').style.display = 'inline-flex';
+      document.getElementById('q1NextBtn').textContent =
+        s1Index < stage1Data.length - 1 ? "Keyingi savol ➡️" : "2-bosqichga o‘tish 🤖";
+    } else {
+      s1FirstTry = false;
+      btn.classList.add('wrong');
+      soundWrong();
+      fb.className = 'feedback-box hint';
+      fb.textContent = q.hint;
+    }
+  }
+
+  function nextStage1() {
+    s1Index++;
+    if (s1Index < stage1Data.length) {
+      loadStage1Question();
+    } else {
+      loadStage2Question();
+      showScreen('stage2Screen');
+    }
+  }
+
+  function loadStage2Question() {
+    s2Solved = false;
+    const item = stage2Data[s2Index];
+    document.getElementById('stageBadge').textContent = "🤖 2-bosqich: SI Detektiv";
+    document.getElementById('q2Title').textContent = item.title;
+    document.getElementById('shapeContainer').innerHTML = item.shapeHTML;
+    document.getElementById('q2Text').textContent = item.text;
+
+    const fb = document.getElementById('q2Feedback');
+    fb.className = 'feedback-box';
+    fb.textContent = '';
+    document.getElementById('q2NextBtn').style.display = 'none';
+  }
+
+  function checkStage2(userSaysTrue) {
+    if (s2Solved) return;
+    const item = stage2Data[s2Index];
+    const fb = document.getElementById('q2Feedback');
+
+    if (userSaysTrue === item.isCorrect) {
+      s2Solved = true;
+      soundSuccess();
+      addStar();
+      updateProgress(3 + s2Index + 1);
+      fb.className = 'feedback-box success';
+      fb.textContent = item.explanation;
+      document.getElementById('q2NextBtn').style.display = 'inline-flex';
+      document.getElementById('q2NextBtn').textContent =
+        s2Index < stage2Data.length - 1 ? "Keyingi namuna ➡️" : "Natijani ko‘rish 🏆";
+    } else {
+      soundWrong();
+      fb.className = 'feedback-box hint';
+      fb.textContent = "🤔 Qayta o‘ylab ko‘ring! Yuzni topish qoidasini (bo‘yi × eni) eslang va yana bir bor tanlang!";
+    }
+  }
+
+  function nextStage2() {
+    s2Index++;
+    if (s2Index < stage2Data.length) {
+      loadStage2Question();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    document.getElementById('stageBadge').textContent = "🏆 G‘alaba!";
+    document.getElementById('finalStars').textContent = stars;
+    showScreen('endScreen');
+    launchConfetti();
+  }
+
+  function restartGame() {
+    startGame();
+  }
+
+  function openScenarioModal() {
+    document.getElementById('scenarioModal').classList.add('open');
+  }
+  function closeScenarioModal() {
+    document.getElementById('scenarioModal').classList.remove('open');
+  }
+  function copyScenario() {
+    const ta = document.getElementById('scenarioTextarea');
+    ta.select();
+    document.execCommand('copy');
+    alert("Ssenariy matni nusxalandi! Endi Wordwall yoki LearningApps saytiga joylashtirishingiz mumkin.");
+  }
+
+  function launchConfetti() {
+    const colors = ['#ff5252', '#ffeb3b', '#00e676', '#40c4ff', '#e040fb', '#ff9800'];
+    for (let i = 0; i < 65; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.left = Math.random() * 100 + 'vw';
+      conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 4000);
+    }
+  }
+</script>
+</body>
+</html>
